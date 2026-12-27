@@ -455,7 +455,16 @@
 
         // Configurazione ambiente
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'tombola-musicale-arena';
-        const firebaseConfig = JSON.parse(__firebase_config);
+        const firebaseConfig = {
+                                  apiKey: "AIzaSyA9SC9BCWxEJSjP80dQhLYroMeaOLAoPEA",
+                                  authDomain: "tomb-music-2d7b5.firebaseapp.com",
+                                  databaseURL: "https://tomb-music-2d7b5-default-rtdb.europe-west1.firebasedatabase.app",
+                                  projectId: "tomb-music-2d7b5",
+                                  storageBucket: "tomb-music-2d7b5.firebasestorage.app",
+                                  messagingSenderId: "611037710643",
+                                  appId: "1:611037710643:web:1a1986762b5f454a7b1646",
+                                  measurementId: "G-NRQZQSXPJD"
+                                  };
 
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
