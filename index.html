@@ -1289,8 +1289,7 @@
                             ${canSwap ? '<div class="absolute inset-0 bg-arena-neonYellow/25 opacity-0 group-hover:opacity-100 flex items-center justify-center transition"><span class="px-1 py-0.5 rounded bg-arena-neonYellow text-black text-[7px] sm:text-[10px] font-black uppercase shadow">Cambia -3</span></div>' : ''}
                         </div>
                         <div class="p-1 sm:p-2 text-center bg-arena-card/90 border-t border-white/5">
-                            <p class="text-[8px] sm:text-xs font-bold leading-tight truncate ${cell.state === 'green' ? 'text-arena-spotify' : cell.state === 'red' ? 'text-red-400 line-through' : 'text-white'}">${cell.title}</p>
-                            <p class="text-[7px] sm:text-[10px] text-gray-400 leading-tight truncate">${cell.artist || ''}</p>
+                            <p class="text-[8px] sm:text-xs font-bold leading-tight truncate ${cell.state === 'green' ? 'text-arena-spotify' : cell.state === 'red' ? 'text-red-400 line-through' : 'text-gray-200'}">${cell.artist || ''}</p>
                         </div>
                     </div>
                 `;
