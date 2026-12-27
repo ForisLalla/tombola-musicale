@@ -603,13 +603,13 @@
 
         // Riferimenti Firestore (Regola Strict Paths)
         function roomRef(code) {
-            return doc(db, 'artifacts', appId, 'public', 'data', rooms/${code});
-        }
+          return doc(db, `artifacts/${appId}/public/data/rooms/${code}`);
+        }    
         function playersCol(code) {
-            return collection(db, 'artifacts', appId, 'public', 'data', rooms/${code}/players);
+          return collection(db, `artifacts/${appId}/public/data/rooms/${code}/players`);
         }
         function playerRef(code, uid) {
-            return doc(db, 'artifacts', appId, 'public', 'data', rooms/${code}/players/${uid});
+          return doc(db, `artifacts/${appId}/public/data/rooms/${code}/players/${uid}`);
         }
 
         // ======================== AZIONI HOST ========================
