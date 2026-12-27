@@ -134,21 +134,21 @@
 
     <!-- ======================== HEADER ======================== -->
     <header class="w-full border-b border-white/10 bg-arena-bg/80 backdrop-blur-md sticky top-0 z-30">
-        <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+        <div class="max-w-7xl mx-auto px-4 py-2.5 flex items-center justify-between">
             <div class="flex items-center gap-3 cursor-pointer" onclick="window.location.reload()">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-arena-spotify to-arena-neonCyan flex items-center justify-center text-black text-xl shadow-lg shadow-arena-spotify/30">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-arena-spotify to-arena-neonCyan flex items-center justify-center text-black text-lg sm:text-xl shadow-lg shadow-arena-spotify/30">
                     <i class="fa-solid fa-compact-disc animate-spin" style="animation-duration: 6s;"></i>
                 </div>
                 <div>
-                    <h1 class="font-display font-black text-lg sm:text-xl leading-none tracking-tight">
+                    <h1 class="font-display font-black text-base sm:text-xl leading-none tracking-tight">
                         TOMBOLA <span class="text-arena-spotify">MUSICALE</span>
                     </h1>
-                    <p class="text-[10px] uppercase tracking-widest text-gray-400 font-bold">Arena Edition</p>
+                    <p class="text-[9px] sm:text-[10px] uppercase tracking-widest text-gray-400 font-bold">Arena Edition</p>
                 </div>
             </div>
-            <div id="header-badge" class="hidden flex items-center gap-2 bg-arena-card border border-arena-border px-3 py-1.5 rounded-full">
+            <div id="header-badge" class="hidden flex items-center gap-2 bg-arena-card border border-arena-border px-3 py-1 rounded-full">
                 <span class="w-2 h-2 rounded-full bg-arena-spotify animate-pulse"></span>
-                <span id="header-role-text" class="text-xs font-bold text-gray-200"></span>
+                <span id="header-role-text" class="text-[11px] sm:text-xs font-bold text-gray-200"></span>
             </div>
         </div>
     </header>
@@ -275,9 +275,7 @@
                     <h3 class="font-display font-bold text-lg mb-4 flex items-center gap-2">
                         <i class="fa-solid fa-trophy text-arena-neonYellow"></i> Traguardi Conquistati
                     </h3>
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="host-milestones-grid">
-                        <!-- Generato da JS -->
-                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="host-milestones-grid"></div>
                 </div>
 
                 <!-- Log Canzoni Uscite -->
@@ -312,51 +310,51 @@
     </main>
 
     <!-- ======================== 3. INTERFACCIA GIOCATORE ======================== -->
-    <main id="view-player" class="hidden max-w-5xl mx-auto px-3 sm:px-4 py-4 space-y-4">
-        <div class="glass-panel rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-arena-neonPink to-arena-neonPurple flex items-center justify-center font-display font-black text-lg" id="player-avatar-initial">G</div>
+    <main id="view-player" class="hidden max-w-5xl mx-auto px-2 sm:px-4 py-2 sm:py-4 space-y-2 sm:space-y-4">
+        <div class="glass-panel rounded-2xl p-2.5 sm:p-4 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 sm:gap-3">
+                <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gradient-to-br from-arena-neonPink to-arena-neonPurple flex items-center justify-center font-display font-black text-sm sm:text-lg" id="player-avatar-initial">G</div>
                 <div>
-                    <h2 id="player-display-name" class="font-display font-bold text-lg leading-none">Giocatore</h2>
-                    <p class="text-xs text-gray-400 mt-0.5">Arena: <span id="player-room-code-badge" class="font-bold text-arena-neonYellow"></span></p>
+                    <h2 id="player-display-name" class="font-display font-bold text-sm sm:text-lg leading-none">Giocatore</h2>
+                    <p class="text-[10px] sm:text-xs text-gray-400 mt-0.5">Arena: <span id="player-room-code-badge" class="font-bold text-arena-neonYellow"></span></p>
                 </div>
             </div>
 
-            <div class="flex items-center gap-2 sm:gap-3">
-                <div class="bg-arena-spotify/15 border border-arena-spotify/40 px-3 py-1.5 rounded-xl text-center">
-                    <p class="text-[10px] uppercase font-bold text-arena-spotify">Verdi</p>
-                    <p id="player-green-count" class="font-display font-black text-lg leading-none">0/12</p>
+            <div class="flex items-center gap-1.5 sm:gap-3">
+                <div class="bg-arena-spotify/15 border border-arena-spotify/40 px-2 sm:px-3 py-1 rounded-xl text-center">
+                    <p class="text-[8px] sm:text-[10px] uppercase font-bold text-arena-spotify">Verdi</p>
+                    <p id="player-green-count" class="font-display font-black text-sm sm:text-lg leading-none">0/12</p>
                 </div>
-                <div class="bg-arena-neonYellow/15 border border-arena-neonYellow/40 px-3 py-1.5 rounded-xl text-center">
-                    <p class="text-[10px] uppercase font-bold text-arena-neonYellow">Bonus Dispo</p>
-                    <p id="player-bonus-available" class="font-display font-black text-lg leading-none">0</p>
+                <div class="bg-arena-neonYellow/15 border border-arena-neonYellow/40 px-2 sm:px-3 py-1 rounded-xl text-center">
+                    <p class="text-[8px] sm:text-[10px] uppercase font-bold text-arena-neonYellow">Bonus</p>
+                    <p id="player-bonus-available" class="font-display font-black text-sm sm:text-lg leading-none">0</p>
                 </div>
-                <div class="bg-white/5 border border-white/10 px-3 py-1.5 rounded-xl text-center">
-                    <p class="text-[10px] uppercase font-bold text-gray-400">Usati</p>
-                    <p id="player-bonus-used" class="font-display font-black text-lg leading-none">0</p>
+                <div class="bg-white/5 border border-white/10 px-2 sm:px-3 py-1 rounded-xl text-center">
+                    <p class="text-[8px] sm:text-[10px] uppercase font-bold text-gray-400">Usati</p>
+                    <p id="player-bonus-used" class="font-display font-black text-sm sm:text-lg leading-none">0</p>
                 </div>
             </div>
         </div>
 
-        <div id="player-round-banner" class="hidden rounded-3xl p-5 sm:p-6 shadow-2xl border-2 transition-all">
+        <div id="player-round-banner" class="hidden rounded-2xl sm:rounded-3xl p-3 sm:p-6 shadow-2xl border-2 transition-all">
             <div class="text-center max-w-xl mx-auto">
-                <span id="player-round-tag" class="inline-block px-4 py-1 rounded-full text-xs font-black uppercase tracking-widest mb-2"></span>
-                <h3 id="player-round-headline" class="font-display font-black text-2xl sm:text-4xl tracking-tight mb-4"></h3>
+                <span id="player-round-tag" class="inline-block px-3 py-0.5 sm:px-4 sm:py-1 rounded-full text-[10px] sm:text-xs font-black uppercase tracking-widest mb-1 sm:mb-2"></span>
+                <h3 id="player-round-headline" class="font-display font-black text-lg sm:text-3xl tracking-tight mb-2 sm:mb-4"></h3>
                 
-                <div id="player-guess-form" class="flex flex-col sm:flex-row gap-2">
-                    <input id="input-player-guess" type="text" placeholder="Scrivi il titolo della canzone..." autocomplete="off"
-                        class="flex-1 px-4 py-3.5 rounded-xl bg-black/60 border border-white/30 focus:border-white outline-none text-white placeholder-gray-300 font-bold text-base">
-                    <button id="btn-submit-guess" class="px-6 py-3.5 rounded-xl bg-white text-black font-display font-extrabold text-base hover:scale-105 active:scale-95 transition">
+                <div id="player-guess-form" class="flex flex-row gap-1.5 sm:gap-2">
+                    <input id="input-player-guess" type="text" placeholder="Scrivi il titolo..." autocomplete="off"
+                        class="flex-1 min-w-0 px-3 py-2 sm:px-4 sm:py-3.5 rounded-xl bg-black/60 border border-white/30 focus:border-white outline-none text-white placeholder-gray-300 font-bold text-sm sm:text-base">
+                    <button id="btn-submit-guess" class="px-4 py-2 sm:px-6 sm:py-3.5 rounded-xl bg-white text-black font-display font-extrabold text-xs sm:text-base hover:scale-105 active:scale-95 transition shrink-0">
                         INVIA <i class="fa-solid fa-paper-plane ml-1"></i>
                     </button>
                 </div>
 
-                <div id="player-guess-feedback" class="hidden mt-3 p-3 rounded-xl font-bold text-base"></div>
+                <div id="player-guess-feedback" class="hidden mt-2 p-2 sm:p-3 rounded-xl font-bold text-xs sm:text-base"></div>
             </div>
         </div>
 
-        <div id="player-swap-hint" class="hidden bg-arena-neonYellow/15 border border-arena-neonYellow/50 rounded-2xl p-3 text-center text-sm font-bold text-arena-neonYellow flex items-center justify-center gap-2">
-            <i class="fa-solid fa-wand-magic-sparkles"></i> Hai almeno 3 Punti Bonus! Clicca su qualsiasi casella Grigia o Rossa (non ancora cambiata) per sostituirla (-3 Bonus).
+        <div id="player-swap-hint" class="hidden bg-arena-neonYellow/15 border border-arena-neonYellow/50 rounded-xl p-2 text-center text-[11px] sm:text-sm font-bold text-arena-neonYellow flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> Hai almeno 3 Bonus! Tocca una casella Grigia/Rossa per cambiarla (-3).
         </div>
 
         <div id="player-lobby-wait" class="glass-panel rounded-3xl p-10 text-center">
@@ -367,15 +365,15 @@
             <p class="text-gray-400">Attendi che l'Host prema <span class="text-white font-bold">Inizia Partita</span> per ricevere la tua cartella 3×4.</p>
         </div>
 
-        <div id="player-card-container" class="hidden glass-panel rounded-3xl p-3 sm:p-5">
-            <div class="flex items-center justify-between mb-3 px-1">
-                <h3 class="font-display font-bold text-base sm:text-lg flex items-center gap-2">
+        <div id="player-card-container" class="hidden glass-panel rounded-2xl sm:rounded-3xl p-2 sm:p-4">
+            <div class="flex items-center justify-between mb-2 px-1">
+                <h3 class="font-display font-bold text-xs sm:text-lg flex items-center gap-1.5">
                     <i class="fa-solid fa-table-cells text-arena-spotify"></i> La Tua Cartella (3×4)
                 </h3>
-                <div class="flex items-center gap-2 text-[11px] font-bold">
-                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-gray-400"></span> In gioco</span>
-                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-arena-spotify"></span> Presa</span>
-                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-red-500"></span> Nulla</span>
+                <div class="flex items-center gap-2 text-[9px] sm:text-[11px] font-bold">
+                    <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-gray-400"></span> In gioco</span>
+                    <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-arena-spotify"></span> Presa</span>
+                    <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-red-500"></span> Nulla</span>
                 </div>
             </div>
 
@@ -459,869 +457,3 @@
         const DEFAULT_PLAYLIST = [
             { id: "s1", title: "Blinding Lights", artist: "The Weeknd", year: "2019" },
             { id: "s2", title: "Nel blu dipinto di blu", artist: "Domenico Modugno", year: "1958" },
-            { id: "s3", title: "Bohemian Rhapsody", artist: "Queen", year: "1975" },
-            { id: "s4", title: "Zitti e buoni", artist: "Måneskin", year: "2021" },
-            { id: "s5", title: "Shape of You", artist: "Ed Sheeran", year: "2017" },
-            { id: "s6", title: "Azzurro", artist: "Adriano Celentano", year: "1968" },
-            { id: "s7", title: "Billie Jean", artist: "Michael Jackson", year: "1982" },
-            { id: "s8", title: "Sarà perché ti amo", artist: "Ricchi e Poveri", year: "1981" },
-            { id: "s9", title: "Uptown Funk", artist: "Mark Ronson ft. Bruno Mars", year: "2014" },
-            { id: "s10", title: "Gloria", artist: "Umberto Tozzi", year: "1979" },
-            { id: "s11", title: "As It Was", artist: "Harry Styles", year: "2022" },
-            { id: "s12", title: "Albachiara", artist: "Vasco Rossi", year: "1979" },
-            { id: "s13", title: "Smells Like Teen Spirit", artist: "Nirvana", year: "1991" },
-            { id: "s14", title: "Cenere", artist: "Lazza", year: "2023" },
-            { id: "s15", title: "Rolling in the Deep", artist: "Adele", year: "2010" },
-            { id: "s16", title: "Il ragazzo della via Gluck", artist: "Adriano Celentano", year: "1966" },
-            { id: "s17", title: "Bad Guy", artist: "Billie Eilish", year: "2019" },
-            { id: "s18", title: "Tuta Gold", artist: "Mahmood", year: "2024" },
-            { id: "s19", title: "Dancing Queen", artist: "ABBA", year: "1976" },
-            { id: "s20", title: "La leva calcistica della classe '68", artist: "Francesco De Gregori", year: "1982" }
-        ];
-
-        let currentUser = null;
-        let currentRole = null;
-        let currentRoomCode = null;
-        let roomData = null;
-        let playersList = [];
-        let myPlayerData = null;
-        let unsubRoom = null;
-        let unsubPlayers = null;
-        let lastSeenMilestone = {};
-
-        // ======================== UTILITÀ ========================
-        function showToast(msg, type = 'info') {
-            const container = document.getElementById('toast-container');
-            const el = document.createElement('div');
-            const colors = {
-                success: 'bg-arena-spotify text-black border-arena-spotify',
-                error: 'bg-red-500 text-white border-red-400',
-                warning: 'bg-arena-neonYellow text-black border-arena-neonYellow',
-                info: 'bg-arena-card text-white border-arena-border'
-            };
-            el.className = `pointer-events-auto px-4 py-3 rounded-xl border font-bold text-sm shadow-xl animate-pop-in ${colors[type] || colors.info}`;
-            el.textContent = msg;
-            container.appendChild(el);
-            setTimeout(() => el.remove(), 3500);
-        }
-
-        function generateRoomCode() {
-            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-            let code = '';
-            for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
-            return code;
-        }
-
-        function normalizeText(str) {
-            return (str || '')
-                .toLowerCase()
-                .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-                .replace(/[^a-z0-9\s]/g, "")
-                .replace(/\s+/g, " ")
-                .trim();
-        }
-
-        function isGuessCorrect(guess, targetTitle) {
-            const g = normalizeText(guess);
-            const t = normalizeText(targetTitle);
-            if (!g || g.length < 2) return false;
-            if (g === t) return true;
-            if (t.length >= 6 && g.length >= Math.floor(t.length * 0.7) && t.includes(g)) return true;
-            const dist = levenshtein(g, t);
-            const maxAllowed = t.length <= 5 ? 1 : t.length <= 12 ? 2 : 3;
-            return dist <= maxAllowed;
-        }
-
-        function levenshtein(a, b) {
-            const matrix = Array.from({ length: b.length + 1 }, (_, i) => [i]);
-            for (let j = 0; j <= a.length; j++) matrix[0][j] = j;
-            for (let i = 1; i <= b.length; i++) {
-                for (let j = 1; j <= a.length; j++) {
-                    matrix[i][j] = b[i - 1] === a[j - 1]
-                        ? matrix[i - 1][j - 1]
-                        : Math.min(matrix[i - 1][j - 1] + 1, matrix[i][j - 1] + 1, matrix[i - 1][j] + 1);
-                }
-            }
-            return matrix[b.length][a.length];
-        }
-
-        function shuffle(arr) {
-            const a = [...arr];
-            for (let i = a.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [a[i], a[j]] = [a[j], a[i]];
-            }
-            return a;
-        }
-
-        function triggerMilestoneOverlay(title, subtitle, icon = '🏆') {
-            document.getElementById('milestone-icon').textContent = icon;
-            document.getElementById('milestone-title').textContent = title;
-            document.getElementById('milestone-subtitle').textContent = subtitle;
-            document.getElementById('milestone-overlay').classList.remove('hidden');
-            try {
-                confetti({ particleCount: 150, spread: 90, origin: { y: 0.6 } });
-                setTimeout(() => confetti({ particleCount: 100, spread: 120, origin: { y: 0.4 } }), 400);
-            } catch (e) {}
-        }
-
-        // ======================== AUTENTICAZIONE ========================
-        async function initAuth() {
-            try {
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else {
-                    await signInAnonymously(auth);
-                }
-                currentUser = auth.currentUser;
-                document.getElementById('loading-overlay').classList.add('hidden');
-            } catch (err) {
-                console.error("Auth error:", err);
-                showToast("Errore di autenticazione cloud", "error");
-            }
-        }
-
-        // Riferimenti Firestore (Strict Paths con virgole)
-        function roomRef(code) {
-            return doc(db, 'artifacts', appId, 'public', 'data', 'rooms', code);
-        }
-        function playersCol(code) {
-            return collection(db, 'artifacts', appId, 'public', 'data', 'rooms', code, 'players');
-        }
-        function playerRef(code, uid) {
-            return doc(db, 'artifacts', appId, 'public', 'data', 'rooms', code, 'players', uid);
-        }
-
-        // ======================== AZIONI HOST ========================
-        document.getElementById('btn-create-arena').addEventListener('click', async () => {
-            if (!currentUser) return;
-            const code = generateRoomCode();
-            currentRoomCode = code;
-            currentRole = 'host';
-
-            const initialRoom = {
-                code,
-                hostId: currentUser.uid,
-                status: 'lobby',
-                roundState: 'idle',
-                playlist: DEFAULT_PLAYLIST,
-                drawnIds: [],
-                currentSong: null,
-                roundId: 0,
-                roundStartedAt: null,
-                milestones: {
-                    ambo: null,
-                    terna: null,
-                    quaterna: null,
-                    tombola: null
-                },
-                tiebreakPlayers: [],
-                winnerName: null
-            };
-
-            await setDoc(roomRef(code), initialRoom);
-            enterHostView(code);
-        });
-
-        function enterHostView(code) {
-            document.getElementById('view-landing').classList.add('hidden');
-            document.getElementById('view-host').classList.remove('hidden');
-            document.getElementById('header-badge').classList.remove('hidden');
-            document.getElementById('header-role-text').textContent = `HOST • ${code}`;
-            document.getElementById('host-room-code').textContent = code;
-            subscribeRoom(code);
-            subscribePlayers(code);
-        }
-
-        document.getElementById('btn-copy-code').addEventListener('click', () => {
-            const temp = document.createElement('input');
-            temp.value = currentRoomCode;
-            document.body.appendChild(temp);
-            temp.select();
-            document.execCommand('copy');
-            document.body.removeChild(temp);
-            showToast(`Codice ${currentRoomCode} copiato!`, "success");
-        });
-
-        document.getElementById('btn-open-playlist-modal').addEventListener('click', () => {
-            renderPlaylistModalPreview();
-            document.getElementById('modal-playlist').classList.remove('hidden');
-        });
-        document.getElementById('btn-close-playlist-modal').addEventListener('click', () => {
-            document.getElementById('modal-playlist').classList.add('hidden');
-        });
-
-        function parsePlaylistInput(text) {
-            const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
-            const songs = [];
-            lines.forEach((line, idx) => {
-                const parts = line.split(/[;,]/).map(p => p.replace(/^"|"$/g, '').trim());
-                if (parts.length >= 1 && parts[0]) {
-                    const title = parts[0];
-                    const artist = parts[1] || 'Artista Sconosciuto';
-                    const year = parts[2] || '----';
-                    songs.push({ id: `c_${Date.now()}_${idx}`, title, artist, year });
-                }
-            });
-            return songs;
-        }
-
-        document.getElementById('btn-import-playlist').addEventListener('click', async () => {
-            const parsed = parsePlaylistInput(document.getElementById('textarea-playlist-import').value);
-            if (parsed.length < 12) {
-                showToast("Inserisci almeno 12 canzoni per poter creare le cartelle!", "warning");
-                return;
-            }
-            await updateDoc(roomRef(currentRoomCode), { playlist: parsed, drawnIds: [] });
-            document.getElementById('textarea-playlist-import').value = '';
-            renderPlaylistModalPreview();
-            showToast(`Caricate ${parsed.length} canzoni in ordine!`, "success");
-        });
-
-        document.getElementById('btn-append-playlist').addEventListener('click', async () => {
-            const parsed = parsePlaylistInput(document.getElementById('textarea-playlist-import').value);
-            if (!parsed.length) return;
-            const updated = [...(roomData.playlist || []), ...parsed];
-            await updateDoc(roomRef(currentRoomCode), { playlist: updated });
-            document.getElementById('textarea-playlist-import').value = '';
-            renderPlaylistModalPreview();
-            showToast(`Aggiunte ${parsed.length} canzoni!`, "success");
-        });
-
-        document.getElementById('btn-reset-default-playlist').addEventListener('click', async () => {
-            await updateDoc(roomRef(currentRoomCode), { playlist: DEFAULT_PLAYLIST, drawnIds: [] });
-            renderPlaylistModalPreview();
-            showToast("Playlist di default (20 Hit) ripristinata!", "info");
-        });
-
-        document.getElementById('btn-start-game').addEventListener('click', async () => {
-            if (!roomData || !playersList.length) {
-                showToast("Aspetta che almeno un giocatore entri in Arena!", "warning");
-                return;
-            }
-            if ((roomData.playlist || []).length < 12) {
-                showToast("La playlist deve contenere almeno 12 canzoni!", "error");
-                return;
-            }
-
-            const batchUpdates = playersList.map(p => {
-                const chosen = shuffle(roomData.playlist).slice(0, 12).map(song => ({
-                    ...song,
-                    state: 'pending',
-                    swapped: false
-                }));
-                return updateDoc(playerRef(currentRoomCode, p.uid), {
-                    card: chosen,
-                    bonusAvailable: 0,
-                    bonusUsed: 0,
-                    greenCount: 0,
-                    lastRoundId: 0,
-                    lastAnswerCorrect: null,
-                    claimedRows: { ambo: [], terna: [], quaterna: [] }
-                });
-            });
-
-            await Promise.all(batchUpdates);
-            lastSeenMilestone = {};
-            await updateDoc(roomRef(currentRoomCode), {
-                status: 'playing',
-                roundState: 'idle',
-                drawnIds: [],
-                currentSong: null,
-                roundId: 0,
-                milestones: { ambo: null, terna: null, quaterna: null, tombola: null },
-                tiebreakPlayers: [],
-                winnerName: null
-            });
-            showToast("Partita iniziata! Cartelle 3×4 distribuite!", "success");
-        });
-
-        document.getElementById('btn-next-song').addEventListener('click', async () => {
-            await extractNextSong(false);
-        });
-
-        document.getElementById('btn-tiebreak').addEventListener('click', async () => {
-            await extractNextSong(true);
-        });
-
-        // Estrazione SEQUENZIALE in ordine di playlist, senza ripetizioni fino a fine giro
-        async function extractNextSong(isTiebreak = false) {
-            const playlist = roomData.playlist || [];
-            if (!playlist.length) {
-                showToast("La playlist è vuota!", "error");
-                return;
-            }
-
-            let drawn = roomData.drawnIds || [];
-            let available = playlist.filter(s => !drawn.includes(s.id));
-
-            // Se tutte le canzoni sono uscite, si azzera il giro e si ricomincia dall'inizio
-            if (!available.length) {
-                drawn = [];
-                available = [...playlist];
-                showToast("Giro completo! La playlist ricomincia da capo 🔄", "info");
-            }
-
-            const nextSong = available[0]; // SEMPRE in ordine!
-            await updateDoc(roomRef(currentRoomCode), {
-                status: isTiebreak ? 'tiebreak' : 'playing',
-                roundState: 'active',
-                currentSong: nextSong,
-                drawnIds: [...drawn, nextSong.id],
-                roundId: (roomData.roundId || 0) + 1,
-                roundStartedAt: Date.now()
-            });
-            showToast(isTiebreak ? "Canzone di Spareggio estratta!" : `Estratta: ${nextSong.title}`, "info");
-        }
-
-        document.getElementById('btn-close-round').addEventListener('click', async () => {
-            if (!roomData.currentSong) return;
-            const songId = roomData.currentSong.id;
-            const roundId = roomData.roundId;
-
-            if (roomData.status === 'tiebreak') {
-                const finalists = playersList.filter(p => (roomData.tiebreakPlayers || []).includes(p.uid));
-                const winners = finalists.filter(p => p.lastRoundId === roundId && p.lastAnswerCorrect === true);
-                if (winners.length === 1) {
-                    await updateDoc(roomRef(currentRoomCode), {
-                        status: 'finished',
-                        roundState: 'revealed',
-                        winnerName: winners[0].name
-                    });
-                    showToast(`🏆 ${winners[0].name} vince lo spareggio!`, "success");
-                } else {
-                    await updateDoc(roomRef(currentRoomCode), { roundState: 'revealed' });
-                    showToast("Ancora parità! Estrai un'altra canzone di spareggio.", "warning");
-                }
-                return;
-            }
-
-            const updates = playersList.map(p => {
-                if (!p.card) return null;
-                let changed = false;
-                const newCard = p.card.map(cell => {
-                    if (cell.id === songId && cell.state === 'pending' && p.lastRoundId !== roundId) {
-                        changed = true;
-                        return { ...cell, state: 'red' };
-                    }
-                    return cell;
-                });
-                if (changed) {
-                    return updateDoc(playerRef(currentRoomCode, p.uid), { card: newCard });
-                }
-                return null;
-            }).filter(Boolean);
-
-            await Promise.all(updates);
-            await updateDoc(roomRef(currentRoomCode), { roundState: 'revealed' });
-            showToast("Round chiuso! Le caselle non indovinate ora sono rosse.", "info");
-        });
-
-        // ======================== AZIONI GIOCATORE ========================
-        document.getElementById('btn-join-arena').addEventListener('click', async () => {
-            if (!currentUser) return;
-            const name = document.getElementById('input-player-name').value.trim();
-            const code = document.getElementById('input-room-code').value.trim().toUpperCase();
-
-            if (!name || code.length < 4) {
-                showToast("Inserisci sia il Nickname che il Codice Arena!", "warning");
-                return;
-            }
-
-            const snap = await getDoc(roomRef(code));
-            if (!snap.exists()) {
-                showToast("Codice Arena non trovato! Controlla meglio.", "error");
-                return;
-            }
-
-            currentRoomCode = code;
-            currentRole = 'player';
-
-            const pSnap = await getDoc(playerRef(code, currentUser.uid));
-            if (!pSnap.exists()) {
-                await setDoc(playerRef(code, currentUser.uid), {
-                    uid: currentUser.uid,
-                    name,
-                    card: [],
-                    bonusAvailable: 0,
-                    bonusUsed: 0,
-                    greenCount: 0,
-                    lastRoundId: 0,
-                    lastAnswerCorrect: null,
-                    claimedRows: { ambo: [], terna: [], quaterna: [] },
-                    joinedAt: Date.now()
-                });
-            }
-
-            document.getElementById('view-landing').classList.add('hidden');
-            document.getElementById('view-player').classList.remove('hidden');
-            document.getElementById('header-badge').classList.remove('hidden');
-            document.getElementById('header-role-text').textContent = `${name} • ${code}`;
-            document.getElementById('player-display-name').textContent = name;
-            document.getElementById('player-avatar-initial').textContent = name.charAt(0).toUpperCase();
-            document.getElementById('player-room-code-badge').textContent = code;
-
-            subscribeRoom(code);
-            subscribePlayers(code);
-        });
-
-        document.getElementById('btn-submit-guess').addEventListener('click', submitPlayerGuess);
-        document.getElementById('input-player-guess').addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') submitPlayerGuess();
-        });
-
-        async function submitPlayerGuess() {
-            if (!roomData || !roomData.currentSong || roomData.roundState !== 'active' || !myPlayerData) return;
-            const input = document.getElementById('input-player-guess');
-            const guess = input.value.trim();
-            if (!guess) return;
-
-            const currentSong = roomData.currentSong;
-            const correct = isGuessCorrect(guess, currentSong.title);
-            const isInCard = (myPlayerData.card || []).some(c => c.id === currentSong.id && c.state === 'pending');
-
-            let updatedCard = [...(myPlayerData.card || [])];
-            let bonusAvailable = myPlayerData.bonusAvailable || 0;
-            let greenCount = myPlayerData.greenCount || 0;
-
-            if (roomData.status === 'tiebreak') {
-                await updateDoc(playerRef(currentRoomCode, currentUser.uid), {
-                    lastRoundId: roomData.roundId,
-                    lastAnswerCorrect: correct
-                });
-                input.value = '';
-                showToast(correct ? "Risposta corretta! Attendi l'esito dello spareggio." : "Sbagliato! Attendi l'Host.", correct ? "success" : "error");
-                return;
-            }
-
-            if (isInCard) {
-                updatedCard = updatedCard.map(cell => {
-                    if (cell.id === currentSong.id) {
-                        return { ...cell, state: correct ? 'green' : 'red' };
-                    }
-                    return cell;
-                });
-                greenCount = updatedCard.filter(c => c.state === 'green').length;
-            } else {
-                if (correct) bonusAvailable += 1;
-            }
-
-            await updateDoc(playerRef(currentRoomCode, currentUser.uid), {
-                card: updatedCard,
-                bonusAvailable,
-                greenCount,
-                lastRoundId: roomData.roundId,
-                lastAnswerCorrect: correct
-            });
-
-            input.value = '';
-            if (correct) {
-                showToast(isInCard ? "ESATTO! Casella conquistata! 🟢" : "ESATTO! +1 Punto Bonus! ⭐", "success");
-                if (isInCard) await checkAndClaimMilestones(updatedCard, greenCount);
-            } else {
-                showToast(isInCard ? "Oh no! Casella bruciata (Rossa) 🔴" : "Peccato, non è il titolo giusto!", "error");
-            }
-        }
-
-        // Controllo Traguardi:
-        // - Ambo: 2 verdi su una riga (non ancora usata per ambo)
-        // - Terna: 3 verdi su una riga (CHE NON ABBIA GIÀ FATTO AMBO)
-        // - Quaterna: 4 verdi su una riga (riga intera)
-        // - Tombola: tutte e 12 le caselle verdi
-        async function checkAndClaimMilestones(card, greenCount) {
-            const rowCounts = [
-                card.slice(0, 4).filter(c => c.state === 'green').length,
-                card.slice(4, 8).filter(c => c.state === 'green').length,
-                card.slice(8, 12).filter(c => c.state === 'green').length
-            ];
-            const m = { ...(roomData.milestones || {}) };
-            const claimed = myPlayerData.claimedRows || { ambo: [], terna: [], quaterna: [] };
-            let updatedRoom = false;
-            let updatedPlayer = false;
-
-            // Ambo (prima riga libera con >= 2 verdi)
-            if (!m.ambo) {
-                const amboRow = rowCounts.findIndex((cnt, i) => cnt >= 2 && !claimed.ambo.includes(i));
-                if (amboRow !== -1) {
-                    m.ambo = { name: myPlayerData.name, uid: currentUser.uid, roundId: roomData.roundId, row: amboRow };
-                    claimed.ambo = [...claimed.ambo, amboRow];
-                    updatedRoom = true;
-                    updatedPlayer = true;
-                }
-            }
-
-            // Terna (prima riga con >= 3 verdi CHE NON ABBIA GIÀ FATTO AMBO)
-            if (!m.terna) {
-                const ternaRow = rowCounts.findIndex((cnt, i) => cnt >= 3 && !claimed.ambo.includes(i) && !claimed.terna.includes(i));
-                if (ternaRow !== -1) {
-                    m.terna = { name: myPlayerData.name, uid: currentUser.uid, roundId: roomData.roundId, row: ternaRow };
-                    claimed.terna = [...claimed.terna, ternaRow];
-                    updatedRoom = true;
-                    updatedPlayer = true;
-                }
-            }
-
-            // Quaterna (riga intera = 4 verdi nella stessa riga)
-            if (!m.quaterna) {
-                const quaternaRow = rowCounts.findIndex((cnt, i) => cnt >= 4 && !claimed.quaterna.includes(i));
-                if (quaternaRow !== -1) {
-                    m.quaterna = { name: myPlayerData.name, uid: currentUser.uid, roundId: roomData.roundId, row: quaternaRow };
-                    claimed.quaterna = [...claimed.quaterna, quaternaRow];
-                    updatedRoom = true;
-                    updatedPlayer = true;
-                }
-            }
-
-            // Tombola (12 verdi)
-            if (greenCount === 12) {
-                if (!m.tombola) {
-                    m.tombola = {
-                        name: myPlayerData.name,
-                        uid: currentUser.uid,
-                        roundId: roomData.roundId,
-                        bonusAvailable: myPlayerData.bonusAvailable || 0,
-                        bonusUsed: myPlayerData.bonusUsed || 0
-                    };
-                    updatedRoom = true;
-                } else if (m.tombola.roundId === roomData.roundId && m.tombola.uid !== currentUser.uid) {
-                    const prev = m.tombola;
-                    const currAvail = myPlayerData.bonusAvailable || 0;
-                    const currUsed = myPlayerData.bonusUsed || 0;
-
-                    if (currAvail > prev.bonusAvailable || (currAvail === prev.bonusAvailable && currUsed < prev.bonusUsed)) {
-                        m.tombola = {
-                            name: myPlayerData.name,
-                            uid: currentUser.uid,
-                            roundId: roomData.roundId,
-                            bonusAvailable: currAvail,
-                            bonusUsed: currUsed
-                        };
-                        updatedRoom = true;
-                    } else if (currAvail === prev.bonusAvailable && currUsed === prev.bonusUsed) {
-                        await updateDoc(roomRef(currentRoomCode), {
-                            tiebreakPlayers: [prev.uid, currentUser.uid]
-                        });
-                    }
-                }
-            }
-
-            if (updatedPlayer) {
-                await updateDoc(playerRef(currentRoomCode, currentUser.uid), { claimedRows: claimed });
-            }
-            if (updatedRoom) {
-                await updateDoc(roomRef(currentRoomCode), { milestones: m });
-            }
-        }
-
-        // Sostituzione casella: costa 3 punti bonus
-        window.swapCardCell = async function(index) {
-            if (!myPlayerData || !roomData) return;
-            const avail = myPlayerData.bonusAvailable || 0;
-            if (avail < SWAP_COST) {
-                showToast(`Servono ${SWAP_COST} punti bonus per cambiare una canzone! (ne hai ${avail})`, "warning");
-                return;
-            }
-            const card = [...myPlayerData.card];
-            const cell = card[index];
-            if (cell.state === 'green') {
-                showToast("Questa casella è già verde!", "info");
-                return;
-            }
-            if (cell.swapped) {
-                showToast("Ogni casella può essere cambiata massimo una volta!", "warning");
-                return;
-            }
-
-            const drawn = roomData.drawnIds || [];
-            const cardIds = card.map(c => c.id);
-            const pool = (roomData.playlist || []).filter(s => !drawn.includes(s.id) && !cardIds.includes(s.id));
-
-            if (!pool.length) {
-                showToast("Non ci sono altre canzoni disponibili per la sostituzione!", "error");
-                return;
-            }
-
-            const newSong = pool[0];
-            card[index] = { ...newSong, state: 'pending', swapped: true };
-
-            await updateDoc(playerRef(currentRoomCode, currentUser.uid), {
-                card,
-                bonusAvailable: avail - SWAP_COST,
-                bonusUsed: (myPlayerData.bonusUsed || 0) + SWAP_COST
-            });
-            showToast(`Casella sostituita! (-${SWAP_COST} punti bonus) ✨`, "success");
-        };
-
-        // ======================== SINCRONIZZAZIONE REALTIME ========================
-        function subscribeRoom(code) {
-            if (unsubRoom) unsubRoom();
-            unsubRoom = onSnapshot(roomRef(code), (snap) => {
-                if (!snap.exists()) return;
-                roomData = snap.data();
-                if (currentRole === 'host') renderHostDashboard();
-                if (currentRole === 'player') renderPlayerView();
-                checkMilestonePopups();
-            }, (err) => console.error(err));
-        }
-
-        function subscribePlayers(code) {
-            if (unsubPlayers) unsubPlayers();
-            unsubPlayers = onSnapshot(playersCol(code), (snap) => {
-                playersList = [];
-                snap.forEach(d => playersList.push(d.data()));
-                playersList.sort((a, b) => (b.greenCount || 0) - (a.greenCount || 0) || (b.bonusAvailable || 0) - (a.bonusAvailable || 0));
-                if (currentRole === 'host') renderHostPlayers();
-                if (currentRole === 'player') {
-                    myPlayerData = playersList.find(p => p.uid === currentUser.uid);
-                    renderPlayerView();
-                }
-            }, (err) => console.error(err));
-        }
-
-        function checkMilestonePopups() {
-            const m = roomData?.milestones || {};
-            const labels = {
-                ambo: { title: 'AMBO!', icon: '🔥' },
-                terna: { title: 'TERNA!', icon: '⚡' },
-                quaterna: { title: 'QUATERNA!', icon: '🎉' },
-                tombola: { title: 'TOMBOLA!', icon: '👑' }
-            };
-            Object.keys(labels).forEach(key => {
-                if (m[key] && !lastSeenMilestone[key]) {
-                    lastSeenMilestone[key] = true;
-                    triggerMilestoneOverlay(
-                        labels[key].title,
-                        `Conquistato da ${m[key].name}!`,
-                        labels[key].icon
-                    );
-                }
-            });
-        }
-
-        // ======================== RENDERING HOST ========================
-        function renderHostDashboard() {
-            if (!roomData) return;
-            const totalPlaylist = (roomData.playlist || []).length;
-            document.getElementById('host-playlist-count').textContent = totalPlaylist;
-            document.getElementById('host-drawn-count').textContent = (roomData.drawnIds || []).length;
-            document.getElementById('host-drawn-total').textContent = totalPlaylist;
-
-            const btnStart = document.getElementById('btn-start-game');
-            const btnNext = document.getElementById('btn-next-song');
-            const btnClose = document.getElementById('btn-close-round');
-            const btnTie = document.getElementById('btn-tiebreak');
-            const statusBadge = document.getElementById('host-round-status');
-
-            if (roomData.status === 'lobby') {
-                btnStart.classList.remove('hidden');
-                btnNext.classList.add('hidden');
-                btnClose.classList.add('hidden');
-                btnTie.classList.add('hidden');
-                statusBadge.textContent = 'In Lobby';
-            } else if (roomData.status === 'finished') {
-                btnStart.classList.remove('hidden');
-                btnNext.classList.add('hidden');
-                btnClose.classList.add('hidden');
-                btnTie.classList.add('hidden');
-                statusBadge.textContent = `Vincitore: ${roomData.winnerName}`;
-            } else {
-                btnStart.classList.add('hidden');
-                if (roomData.roundState === 'active') {
-                    btnNext.classList.add('hidden');
-                    btnClose.classList.remove('hidden');
-                    statusBadge.textContent = roomData.status === 'tiebreak' ? 'SPAREGGIO ATTIVO' : 'Round Attivo';
-                    statusBadge.className = 'px-3 py-1 rounded-full text-xs font-bold uppercase bg-arena-spotify text-black animate-pulse';
-                } else {
-                    btnNext.classList.remove('hidden');
-                    btnClose.classList.add('hidden');
-                    statusBadge.textContent = 'In attesa prossima';
-                    statusBadge.className = 'px-3 py-1 rounded-full text-xs font-bold uppercase bg-gray-800 text-gray-300';
-                }
-                if ((roomData.tiebreakPlayers || []).length > 1 && roomData.roundState !== 'active') {
-                    btnTie.classList.remove('hidden');
-                } else {
-                    btnTie.classList.add('hidden');
-                }
-            }
-
-            if (roomData.currentSong) {
-                document.getElementById('host-song-title').textContent = roomData.currentSong.title;
-                document.getElementById('host-song-artist').textContent = roomData.currentSong.artist;
-                document.getElementById('host-song-year-box').innerHTML = `
-                    <span class="text-[10px] uppercase font-bold text-gray-400 tracking-widest">Anno</span>
-                    <span class="font-display font-black text-4xl text-arena-neonYellow">${roomData.currentSong.year || '----'}</span>
-                `;
-            }
-
-            const answered = playersList.filter(p => p.lastRoundId === roomData.roundId).length;
-            document.getElementById('host-answers-count').textContent = answered;
-            document.getElementById('host-players-total-inline').textContent = playersList.length;
-
-            // Traguardi (senza cinquina)
-            const m = roomData.milestones || {};
-            const mKeys = ['ambo', 'terna', 'quaterna', 'tombola'];
-            document.getElementById('host-milestones-grid').innerHTML = mKeys.map(k => {
-                const winner = m[k];
-                return `
-                    <div class="p-3 rounded-2xl border text-center ${winner ? 'bg-arena-spotify/15 border-arena-spotify' : 'bg-black/30 border-white/5'}">
-                        <p class="text-[10px] uppercase font-black ${winner ? 'text-arena-spotify' : 'text-gray-500'}">${k}</p>
-                        <p class="text-xs font-bold mt-1 truncate">${winner ? winner.name : '—'}</p>
-                    </div>
-                `;
-            }).join('');
-
-            const drawnList = (roomData.drawnIds || []).map(id => (roomData.playlist || []).find(s => s.id === id)).filter(Boolean).reverse();
-            document.getElementById('host-drawn-list').innerHTML = drawnList.length
-                ? drawnList.map((s, i) => `
-                    <div class="flex items-center justify-between bg-black/40 px-3 py-2 rounded-xl border border-white/5 text-sm">
-                        <span class="font-bold text-white truncate">${drawnList.length - i}. ${s.title}</span>
-                        <span class="text-xs text-gray-400 ml-2 shrink-0">${s.artist} (${s.year || '----'})</span>
-                    </div>
-                `).join('')
-                : '<p class="text-sm text-gray-500 italic">Nessuna canzone estratta finora.</p>';
-        }
-
-        function renderHostPlayers() {
-            document.getElementById('host-players-count').textContent = playersList.length;
-            const listEl = document.getElementById('host-players-list');
-            if (!playersList.length) {
-                listEl.innerHTML = `<div class="text-center py-10 text-gray-500"><i class="fa-solid fa-satellite-dish text-3xl mb-2 animate-pulse"></i><p class="text-sm">In attesa che i giocatori entrino con il codice...</p></div>`;
-                return;
-            }
-            listEl.innerHTML = playersList.map((p, idx) => `
-                <div class="flex items-center justify-between p-3.5 rounded-2xl bg-black/40 border border-white/5">
-                    <div class="flex items-center gap-3 min-w-0">
-                        <span class="w-7 h-7 rounded-lg bg-white/10 font-display font-black text-xs flex items-center justify-center shrink-0">${idx + 1}</span>
-                        <div class="min-w-0">
-                            <p class="font-bold text-sm truncate">${p.name}</p>
-                            <p class="text-[11px] text-gray-400">Bonus: <span class="text-arena-neonYellow font-bold">${p.bonusAvailable || 0}</span> • Usati: ${p.bonusUsed || 0}</p>
-                        </div>
-                    </div>
-                    <div class="px-3 py-1 rounded-xl bg-arena-spotify/20 border border-arena-spotify/40 font-display font-black text-arena-spotify text-sm shrink-0">
-                        ${p.greenCount || 0}/12
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function renderPlaylistModalPreview() {
-            const list = roomData?.playlist || [];
-            document.getElementById('modal-playlist-count').textContent = list.length;
-            document.getElementById('modal-playlist-preview').innerHTML = list.map((s, i) => `
-                <div class="flex items-center gap-3 bg-black/40 p-2 rounded-xl border border-white/5">
-                    <div class="w-12 h-9 rounded-lg bg-arena-card border border-white/10 flex items-center justify-center font-display font-black text-xs text-arena-neonYellow shrink-0">
-                        ${s.year || '----'}
-                    </div>
-                    <div class="min-w-0 flex-1">
-                        <p class="text-xs font-bold truncate">${i + 1}. ${s.title}</p>
-                        <p class="text-[11px] text-gray-400 truncate">${s.artist}</p>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        // ======================== RENDERING GIOCATORE ========================
-        function renderPlayerView() {
-            if (!roomData || !myPlayerData) return;
-
-            document.getElementById('player-green-count').textContent = `${myPlayerData.greenCount || 0}/12`;
-            document.getElementById('player-bonus-available').textContent = myPlayerData.bonusAvailable || 0;
-            document.getElementById('player-bonus-used').textContent = myPlayerData.bonusUsed || 0;
-
-            const lobbyWait = document.getElementById('player-lobby-wait');
-            const cardContainer = document.getElementById('player-card-container');
-            const swapHint = document.getElementById('player-swap-hint');
-            const roundBanner = document.getElementById('player-round-banner');
-
-            if (roomData.status === 'lobby' || !(myPlayerData.card || []).length) {
-                lobbyWait.classList.remove('hidden');
-                cardContainer.classList.add('hidden');
-                roundBanner.classList.add('hidden');
-                return;
-            }
-
-            lobbyWait.classList.add('hidden');
-            cardContainer.classList.remove('hidden');
-
-            if ((myPlayerData.bonusAvailable || 0) >= SWAP_COST) {
-                swapHint.classList.remove('hidden');
-            } else {
-                swapHint.classList.add('hidden');
-            }
-
-            if (roomData.roundState === 'active' && roomData.currentSong) {
-                roundBanner.classList.remove('hidden');
-                const alreadyAnswered = myPlayerData.lastRoundId === roomData.roundId;
-                const isInCard = (myPlayerData.card || []).some(c => c.id === roomData.currentSong.id && c.state === 'pending');
-
-                const tag = document.getElementById('player-round-tag');
-                const headline = document.getElementById('player-round-headline');
-                const form = document.getElementById('player-guess-form');
-                const feedback = document.getElementById('player-guess-feedback');
-
-                if (roomData.status === 'tiebreak') {
-                    roundBanner.className = 'rounded-3xl p-5 sm:p-6 shadow-2xl border-2 bg-arena-neonYellow/20 border-arena-neonYellow';
-                    tag.textContent = '⚡ SPAREGGIO FINALE';
-                    tag.className = 'inline-block px-4 py-1 rounded-full text-xs font-black uppercase tracking-widest mb-2 bg-arena-neonYellow text-black';
-                    headline.textContent = 'INDOVINA PER LA TOMBOLA!';
-                } else if (isInCard) {
-                    roundBanner.className = 'rounded-3xl p-5 sm:p-6 shadow-2xl border-2 bg-arena-spotify/20 border-arena-spotify';
-                    tag.textContent = '🎯 CE L\'HAI IN CARTELLA!';
-                    tag.className = 'inline-block px-4 py-1 rounded-full text-xs font-black uppercase tracking-widest mb-2 bg-arena-spotify text-black';
-                    headline.textContent = 'INDOVINA PER UNA CASELLA!';
-                } else {
-                    roundBanner.className = 'rounded-3xl p-5 sm:p-6 shadow-2xl border-2 bg-arena-neonPurple/25 border-arena-neonPink';
-                    tag.textContent = '⭐ NON È IN CARTELLA';
-                    tag.className = 'inline-block px-4 py-1 rounded-full text-xs font-black uppercase tracking-widest mb-2 bg-arena-neonPink text-white';
-                    headline.textContent = 'INDOVINA PER IL PUNTO BONUS!';
-                }
-
-                if (alreadyAnswered) {
-                    form.classList.add('hidden');
-                    feedback.classList.remove('hidden');
-                    feedback.textContent = myPlayerData.lastAnswerCorrect
-                        ? '✅ Risposta inviata ed è ESATTA! Attendi il prossimo round.'
-                        : '❌ Risposta inviata ma era errata. Attendi il prossimo round.';
-                    feedback.className = myPlayerData.lastAnswerCorrect
-                        ? 'mt-3 p-3 rounded-xl font-bold text-base bg-arena-spotify/30 text-white'
-                        : 'mt-3 p-3 rounded-xl font-bold text-base bg-red-500/30 text-white';
-                } else {
-                    form.classList.remove('hidden');
-                    feedback.classList.add('hidden');
-                }
-            } else {
-                roundBanner.classList.add('hidden');
-            }
-
-            // Render Cartella 3x4: ANNO GRANDE al posto della foto, AUTORI come descrizione
-            const grid = document.getElementById('player-bingo-grid');
-            grid.innerHTML = (myPlayerData.card || []).map((cell, idx) => {
-                const stateClass = cell.state === 'green' ? 'cell-green border-arena-spotify ring-2 ring-arena-spotify/50'
-                                 : cell.state === 'red' ? 'cell-red border-red-500'
-                                 : 'border-white/10 hover:border-arena-neonYellow';
-                const canSwap = (myPlayerData.bonusAvailable || 0) >= SWAP_COST && cell.state !== 'green' && !cell.swapped;
-
-                return `
-                    <div onclick="window.swapCardCell(${idx})" class="relative rounded-lg overflow-hidden bg-black/50 border transition cursor-pointer group ${stateClass} min-w-0">
-                        <div class="cell-year-box py-2 sm:py-4 w-full relative flex flex-col items-center justify-center bg-gradient-to-br from-arena-card via-black to-arena-card">
-                            <span class="font-display font-black text-sm sm:text-3xl tracking-tight leading-none ${cell.state === 'green' ? 'text-arena-spotify' : cell.state === 'red' ? 'text-red-400' : 'text-arena-neonYellow'}">
-                                ${cell.year || '----'}
-                            </span>
-                            ${cell.state === 'green' ? '<div class="absolute top-0.5 right-0.5 w-3.5 h-3.5 sm:w-6 sm:h-6 rounded-full bg-arena-spotify text-black flex items-center justify-center text-[7px] sm:text-xs font-bold shadow"><i class="fa-solid fa-check"></i></div>' : ''}
-                            ${cell.state === 'red' ? '<div class="absolute top-0.5 right-0.5 w-3.5 h-3.5 sm:w-6 sm:h-6 rounded-full bg-red-600 text-white flex items-center justify-center text-[7px] sm:text-xs font-bold shadow"><i class="fa-solid fa-xmark"></i></div>' : ''}
-                            ${cell.swapped ? '<div class="absolute top-0.5 left-0.5 px-1 rounded bg-arena-neonYellow text-black text-[6px] font-black uppercase shadow"><i class="fa-solid fa-rotate"></i></div>' : ''}
-                            ${canSwap ? '<div class="absolute inset-0 bg-arena-neonYellow/25 opacity-0 group-hover:opacity-100 flex items-center justify-center transition"><span class="px-1 py-0.5 rounded bg-arena-neonYellow text-black text-[7px] sm:text-[10px] font-black uppercase shadow">Cambia -3</span></div>' : ''}
-                        </div>
-                        <div class="p-1 sm:p-2 text-center bg-arena-card/90 border-t border-white/5">
-                            <p class="text-[8px] sm:text-xs font-bold leading-tight truncate ${cell.state === 'green' ? 'text-arena-spotify' : cell.state === 'red' ? 'text-red-400 line-through' : 'text-white'}">${cell.title}</p>
-                            <p class="text-[7px] sm:text-[10px] text-gray-400 leading-tight truncate">${cell.artist || ''}</p>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        window.onload = initAuth;
-    </script>
-</body>
-</html>
