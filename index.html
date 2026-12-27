@@ -603,7 +603,7 @@
 
         // Riferimenti Firestore (Regola Strict Paths)
         function roomRef(code) {
-            return doc(db, 'artifacts', appId, 'public', 'data', `'rooms', code);
+            return doc(db, 'artifacts', appId, 'public', 'data', 'rooms', code);
         }
         function playersCol(code) {
             return collection(db, 'artifacts', appId, 'public', 'data', 'rooms', code, 'players');
