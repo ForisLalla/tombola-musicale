@@ -176,7 +176,7 @@
                     </div>
                     <h3 class="font-display font-bold text-2xl mb-2">Crea Arena (Host)</h3>
                     <p class="text-gray-400 text-sm mb-6">
-                        Sei il DJ / Creatore. Carica la playlist Spotify, genera il codice stanza, estrai le canzoni in ordine e controlla la partita dal PC o dal proiettore.
+                        Sei il DJ / Creatore. Carica la playlist in CSV, genera il codice stanza, estrai le canzoni in ordine e controlla la partita dal PC o dal proiettore.
                     </p>
                 </div>
                 <button id="btn-create-arena" class="w-full py-4 rounded-2xl bg-gradient-to-r from-arena-spotify to-emerald-400 text-black font-display font-extrabold text-lg shadow-lg shadow-arena-spotify/25 hover:brightness-110 active:scale-[0.98] transition flex items-center justify-center gap-2">
@@ -225,7 +225,7 @@
 
             <div class="flex flex-wrap items-center justify-center gap-3">
                 <button id="btn-open-playlist-modal" class="px-5 py-3 rounded-xl bg-arena-card border border-arena-border hover:border-arena-spotify text-white font-bold text-sm flex items-center gap-2 transition">
-                    <i class="fa-brands fa-spotify text-arena-spotify text-lg"></i> Playlist (<span id="host-playlist-count">0</span>)
+                    <i class="fa-brands fa-spotify text-arena-spotify text-lg"></i> Playlist CSV (<span id="host-playlist-count">0</span>)
                 </button>
                 <button id="btn-start-game" class="px-6 py-3 rounded-xl bg-arena-spotify text-black font-display font-extrabold text-base hover:brightness-110 transition flex items-center gap-2 shadow-lg shadow-arena-spotify/20">
                     <i class="fa-solid fa-play"></i> Inizia Partita
@@ -238,6 +238,9 @@
                 </button>
                 <button id="btn-tiebreak" class="hidden px-5 py-3 rounded-xl bg-arena-neonYellow text-black font-display font-extrabold text-base hover:brightness-110 transition flex items-center gap-2 animate-pulse">
                     <i class="fa-solid fa-bolt"></i> Avvia Spareggio!
+                </button>
+                <button id="btn-restart-game" class="hidden px-5 py-3 rounded-xl bg-amber-500 text-black font-display font-extrabold text-base hover:brightness-110 transition flex items-center gap-2">
+                    <i class="fa-solid fa-rotate-right"></i> Ricomincia Partita
                 </button>
             </div>
         </div>
@@ -258,7 +261,7 @@
                         </div>
                         <div class="text-center sm:text-left flex-1">
                             <p class="text-xs uppercase tracking-wider text-arena-spotify font-bold mb-1">Solo tu (Host) puoi vederlo:</p>
-                            <h4 id="host-song-title" class="font-display font-black text-2xl sm:text-3xl text-white">Pronto per iniziare!</h4>
+                            <h4 id="host-song-title" class="font-display font-black text-2xl sm:text-3xl text-white">Carica la tua playlist CSV</h4>
                             <p id="host-song-artist" class="text-gray-300 text-lg font-semibold mt-1">Premi "Inizia Partita" quando tutti sono dentro</p>
                             
                             <div class="mt-4 flex flex-wrap items-center justify-center sm:justify-start gap-3">
@@ -383,12 +386,12 @@
         </div>
     </main>
 
-    <!-- ======================== MODAL GESTIONE PLAYLIST ======================== -->
+    <!-- ======================== MODAL GESTIONE PLAYLIST CSV ======================== -->
     <div id="modal-playlist" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
         <div class="glass-panel rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden border border-white/15">
             <div class="p-5 border-b border-white/10 flex items-center justify-between">
                 <h3 class="font-display font-bold text-xl flex items-center gap-2">
-                    <i class="fa-brands fa-spotify text-arena-spotify"></i> Gestisci Playlist Spotify
+                    <i class="fa-brands fa-spotify text-arena-spotify"></i> Carica Playlist CSV
                 </h3>
                 <button id="btn-close-playlist-modal" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center">
                     <i class="fa-solid fa-xmark"></i>
@@ -397,17 +400,17 @@
             
             <div class="p-5 overflow-y-auto space-y-5 flex-1">
                 <div class="bg-arena-spotify/10 border border-arena-spotify/30 rounded-2xl p-4 text-sm">
-                    <p class="font-bold text-arena-spotify mb-1"><i class="fa-solid fa-circle-info"></i> Come importare la tua playlist Spotify gratis:</p>
+                    <p class="font-bold text-arena-spotify mb-1"><i class="fa-solid fa-circle-info"></i> Come inserire le canzoni in formato CSV:</p>
                     <ol class="list-decimal list-inside text-gray-300 space-y-1">
-                        <li>Vai su <a href="https://exportify.net/" target="_blank" class="underline text-white font-bold">exportify.net</a> ed esporta la tua playlist in <b>CSV</b>.</li>
-                        <li>Copia le righe e incollale qui sotto nel formato: <code class="bg-black/50 px-1.5 py-0.5 rounded">Titolo, Artista, Anno</code>.</li>
+                        <li>Vai su <a href="https://exportify.net/" target="_blank" class="underline text-white font-bold">exportify.net</a> ed esporta la tua playlist in <b>CSV</b> (oppure scrivile a mano).</li>
+                        <li>Incolla una canzone per riga nel formato: <code class="bg-black/50 px-1.5 py-0.5 rounded">Titolo, Artista, Anno</code>.</li>
                         <li>Le canzoni usciranno <b>nell'ordine esatto</b> in cui le hai inserite.</li>
                     </ol>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold uppercase text-gray-400 mb-2">Incolla canzoni (una per riga)</label>
-                    <textarea id="textarea-playlist-import" rows="5" placeholder="Nel blu dipinto di blu, Domenico Modugno, 1958&#10;Blinding Lights, The Weeknd, 2019"
+                    <label class="block text-xs font-bold uppercase text-gray-400 mb-2">Incolla canzoni in CSV (minimo 12)</label>
+                    <textarea id="textarea-playlist-import" rows="6" placeholder="Nel blu dipinto di blu, Domenico Modugno, 1958&#10;Blinding Lights, The Weeknd, 2019"
                         class="w-full p-3 rounded-xl bg-black/50 border border-arena-border focus:border-arena-spotify outline-none text-sm font-mono text-white"></textarea>
                     <div class="flex flex-wrap gap-2 mt-2">
                         <button id="btn-import-playlist" class="px-4 py-2 rounded-xl bg-arena-spotify text-black font-bold text-sm hover:brightness-110">
@@ -415,9 +418,6 @@
                         </button>
                         <button id="btn-append-playlist" class="px-4 py-2 rounded-xl bg-white/10 text-white font-bold text-sm hover:bg-white/20">
                             <i class="fa-solid fa-plus mr-1"></i> Aggiungi alla Lista
-                        </button>
-                        <button id="btn-reset-default-playlist" class="px-4 py-2 rounded-xl bg-arena-neonPurple/20 text-arena-neonPurple font-bold text-sm hover:bg-arena-neonPurple/30">
-                            Ripristina Default (20 Hit)
                         </button>
                     </div>
                 </div>
@@ -453,29 +453,6 @@
         const db = getFirestore(app);
 
         const SWAP_COST = 3;
-
-        const DEFAULT_PLAYLIST = [
-            { id: "s1", title: "Blinding Lights", artist: "The Weeknd", year: "2019" },
-            { id: "s2", title: "Nel blu dipinto di blu", artist: "Domenico Modugno", year: "1958" },
-            { id: "s3", title: "Bohemian Rhapsody", artist: "Queen", year: "1975" },
-            { id: "s4", title: "Zitti e buoni", artist: "Måneskin", year: "2021" },
-            { id: "s5", title: "Shape of You", artist: "Ed Sheeran", year: "2017" },
-            { id: "s6", title: "Azzurro", artist: "Adriano Celentano", year: "1968" },
-            { id: "s7", title: "Billie Jean", artist: "Michael Jackson", year: "1982" },
-            { id: "s8", title: "Sarà perché ti amo", artist: "Ricchi e Poveri", year: "1981" },
-            { id: "s9", title: "Uptown Funk", artist: "Mark Ronson ft. Bruno Mars", year: "2014" },
-            { id: "s10", title: "Gloria", artist: "Umberto Tozzi", year: "1979" },
-            { id: "s11", title: "As It Was", artist: "Harry Styles", year: "2022" },
-            { id: "s12", title: "Albachiara", artist: "Vasco Rossi", year: "1979" },
-            { id: "s13", title: "Smells Like Teen Spirit", artist: "Nirvana", year: "1991" },
-            { id: "s14", title: "Cenere", artist: "Lazza", year: "2023" },
-            { id: "s15", title: "Rolling in the Deep", artist: "Adele", year: "2010" },
-            { id: "s16", title: "Il ragazzo della via Gluck", artist: "Adriano Celentano", year: "1966" },
-            { id: "s17", title: "Bad Guy", artist: "Billie Eilish", year: "2019" },
-            { id: "s18", title: "Tuta Gold", artist: "Mahmood", year: "2024" },
-            { id: "s19", title: "Dancing Queen", artist: "ABBA", year: "1976" },
-            { id: "s20", title: "La leva calcistica della classe '68", artist: "Francesco De Gregori", year: "1982" }
-        ];
 
         let currentUser = null;
         let currentRole = null;
@@ -599,7 +576,7 @@
                 hostId: currentUser.uid,
                 status: 'lobby',
                 roundState: 'idle',
-                playlist: DEFAULT_PLAYLIST,
+                playlist: [],
                 drawnIds: [],
                 currentSong: null,
                 roundId: 0,
@@ -611,6 +588,9 @@
 
             await setDoc(roomRef(code), initialRoom);
             enterHostView(code);
+            renderPlaylistModalPreview();
+            document.getElementById('modal-playlist').classList.remove('hidden');
+            showToast("Incolla la tua lista in formato CSV per iniziare!", "info");
         });
 
         function enterHostView(code) {
@@ -678,19 +658,14 @@
             showToast(`Aggiunte ${parsed.length} canzoni!`, "success");
         });
 
-        document.getElementById('btn-reset-default-playlist').addEventListener('click', async () => {
-            await updateDoc(roomRef(currentRoomCode), { playlist: DEFAULT_PLAYLIST, drawnIds: [] });
-            renderPlaylistModalPreview();
-            showToast("Playlist di default (20 Hit) ripristinata!", "info");
-        });
-
-        document.getElementById('btn-start-game').addEventListener('click', async () => {
+        async function startOrRestartGame() {
             if (!roomData || !playersList.length) {
                 showToast("Aspetta che almeno un giocatore entri in Arena!", "warning");
                 return;
             }
             if ((roomData.playlist || []).length < 12) {
-                showToast("La playlist deve contenere almeno 12 canzoni!", "error");
+                showToast("La playlist CSV deve contenere almeno 12 canzoni!", "error");
+                document.getElementById('modal-playlist').classList.remove('hidden');
                 return;
             }
 
@@ -723,8 +698,11 @@
                 tiebreakPlayers: [],
                 winnerName: null
             });
-            showToast("Partita iniziata! Cartelle 3×4 distribuite!", "success");
-        });
+            showToast("Nuove cartelle 3×4 distribuite!", "success");
+        }
+
+        document.getElementById('btn-start-game').addEventListener('click', startOrRestartGame);
+        document.getElementById('btn-restart-game').addEventListener('click', startOrRestartGame);
 
         document.getElementById('btn-next-song').addEventListener('click', async () => {
             await extractNextSong(false);
@@ -737,7 +715,7 @@
         async function extractNextSong(isTiebreak = false) {
             const playlist = roomData.playlist || [];
             if (!playlist.length) {
-                showToast("La playlist è vuota!", "error");
+                showToast("La playlist è vuota! Carica il CSV.", "error");
                 return;
             }
 
@@ -1036,6 +1014,12 @@
             unsubRoom = onSnapshot(roomRef(code), (snap) => {
                 if (!snap.exists()) return;
                 roomData = snap.data();
+
+                // Reset dei popup quando si ricomincia una partita
+                if (roomData.roundId === 0 && !roomData.milestones?.tombola) {
+                    lastSeenMilestone = {};
+                }
+
                 if (currentRole === 'host') renderHostDashboard();
                 if (currentRole === 'player') renderPlayerView();
                 checkMilestonePopups();
@@ -1067,11 +1051,20 @@
             Object.keys(labels).forEach(key => {
                 if (m[key] && !lastSeenMilestone[key]) {
                     lastSeenMilestone[key] = true;
-                    triggerMilestoneOverlay(
-                        labels[key].title,
-                        `Conquistato da ${m[key].name}!`,
-                        labels[key].icon
-                    );
+
+                    if (key === 'tombola' && currentRole === 'player' && m[key].uid !== currentUser.uid) {
+                        triggerMilestoneOverlay(
+                            'HAI PERSO',
+                            `Sei un looser! Ha fatto Tombola ${m[key].name}.`,
+                            '😭'
+                        );
+                    } else {
+                        triggerMilestoneOverlay(
+                            labels[key].title,
+                            `Conquistato da ${m[key].name}!`,
+                            labels[key].icon
+                        );
+                    }
                 }
             });
         }
@@ -1088,6 +1081,7 @@
             const btnNext = document.getElementById('btn-next-song');
             const btnClose = document.getElementById('btn-close-round');
             const btnTie = document.getElementById('btn-tiebreak');
+            const btnRestart = document.getElementById('btn-restart-game');
             const statusBadge = document.getElementById('host-round-status');
 
             if (roomData.status === 'lobby') {
@@ -1095,15 +1089,18 @@
                 btnNext.classList.add('hidden');
                 btnClose.classList.add('hidden');
                 btnTie.classList.add('hidden');
+                btnRestart.classList.add('hidden');
                 statusBadge.textContent = 'In Lobby';
             } else if (roomData.status === 'finished') {
-                btnStart.classList.remove('hidden');
+                btnStart.classList.add('hidden');
                 btnNext.classList.add('hidden');
                 btnClose.classList.add('hidden');
                 btnTie.classList.add('hidden');
+                btnRestart.classList.remove('hidden');
                 statusBadge.textContent = `Vincitore: ${roomData.winnerName}`;
             } else {
                 btnStart.classList.add('hidden');
+                btnRestart.classList.remove('hidden');
                 if (roomData.roundState === 'active') {
                     btnNext.classList.add('hidden');
                     btnClose.classList.remove('hidden');
@@ -1184,17 +1181,19 @@
         function renderPlaylistModalPreview() {
             const list = roomData?.playlist || [];
             document.getElementById('modal-playlist-count').textContent = list.length;
-            document.getElementById('modal-playlist-preview').innerHTML = list.map((s, i) => `
-                <div class="flex items-center gap-3 bg-black/40 p-2 rounded-xl border border-white/5">
-                    <div class="w-12 h-9 rounded-lg bg-arena-card border border-white/10 flex items-center justify-center font-display font-black text-xs text-arena-neonYellow shrink-0">
-                        ${s.year || '----'}
+            document.getElementById('modal-playlist-preview').innerHTML = list.length
+                ? list.map((s, i) => `
+                    <div class="flex items-center gap-3 bg-black/40 p-2 rounded-xl border border-white/5">
+                        <div class="w-12 h-9 rounded-lg bg-arena-card border border-white/10 flex items-center justify-center font-display font-black text-xs text-arena-neonYellow shrink-0">
+                            ${s.year || '----'}
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <p class="text-xs font-bold truncate">${i + 1}. ${s.title}</p>
+                            <p class="text-[11px] text-gray-400 truncate">${s.artist}</p>
+                        </div>
                     </div>
-                    <div class="min-w-0 flex-1">
-                        <p class="text-xs font-bold truncate">${i + 1}. ${s.title}</p>
-                        <p class="text-[11px] text-gray-400 truncate">${s.artist}</p>
-                    </div>
-                </div>
-            `).join('');
+                `).join('')
+                : '<p class="text-xs text-gray-500 italic">Nessuna canzone caricata. Incolla il tuo CSV sopra.</p>';
         }
 
         // ======================== RENDERING GIOCATORE ========================
@@ -1270,6 +1269,7 @@
                 roundBanner.classList.add('hidden');
             }
 
+            // Caselle 3x4: SOLO ANNO GRANDE e ARTISTA IN PICCOLO (niente titolo)
             const grid = document.getElementById('player-bingo-grid');
             grid.innerHTML = (myPlayerData.card || []).map((cell, idx) => {
                 const stateClass = cell.state === 'green' ? 'cell-green border-arena-spotify ring-2 ring-arena-spotify/50'
@@ -1279,8 +1279,8 @@
 
                 return `
                     <div onclick="window.swapCardCell(${idx})" class="relative rounded-lg overflow-hidden bg-black/50 border transition cursor-pointer group ${stateClass} min-w-0">
-                        <div class="cell-year-box py-2 sm:py-4 w-full relative flex flex-col items-center justify-center bg-gradient-to-br from-arena-card via-black to-arena-card">
-                            <span class="font-display font-black text-sm sm:text-3xl tracking-tight leading-none ${cell.state === 'green' ? 'text-arena-spotify' : cell.state === 'red' ? 'text-red-400' : 'text-arena-neonYellow'}">
+                        <div class="cell-year-box py-2.5 sm:py-5 w-full relative flex flex-col items-center justify-center bg-gradient-to-br from-arena-card via-black to-arena-card">
+                            <span class="font-display font-black text-base sm:text-3xl tracking-tight leading-none ${cell.state === 'green' ? 'text-arena-spotify' : cell.state === 'red' ? 'text-red-400' : 'text-arena-neonYellow'}">
                                 ${cell.year || '----'}
                             </span>
                             ${cell.state === 'green' ? '<div class="absolute top-0.5 right-0.5 w-3.5 h-3.5 sm:w-6 sm:h-6 rounded-full bg-arena-spotify text-black flex items-center justify-center text-[7px] sm:text-xs font-bold shadow"><i class="fa-solid fa-check"></i></div>' : ''}
@@ -1296,7 +1296,7 @@
             }).join('');
         }
 
-        window.onload = initAuth;
+        initAuth();
     </script>
 </body>
 </html>
